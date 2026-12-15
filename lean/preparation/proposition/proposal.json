@@ -1,0 +1,142 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $h,e$ be integers with $h\\ge 2$",
+      "id": "base-prime-power",
+      "lean_fragment": "  ∀ (h e : ℕ) (K : Type u) [Field K] [Fintype K],\n    2 ≤ h → 0 < e → Even e → Fintype.card K = (2 ^ h) ^ e →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$e>0$ even.",
+      "id": "even-extension-degree",
+      "lean_fragment": "0 < e → Even e →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$m=e/2$",
+      "id": "half-degree",
+      "lean_fragment": "  let m := e / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $K$ be any field with $q^e$ elements.",
+      "id": "finite-field",
+      "lean_fragment": "  ∀ (h e : ℕ) (K : Type u) [Field K] [Fintype K],\n    2 ≤ h → 0 < e → Even e → Fintype.card K = (2 ^ h) ^ e →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $S_j(X)=\\sum_{i=0}^{j-1}X^{q^i}$ for $j\\ge 0$.",
+      "id": "trace-polynomials",
+      "lean_fragment": "noncomputable def fernandoKousikTrace (K : Type u) [Field K]\n    (q j : ℕ) : Polynomial K :=\n  ∑ i ∈ Finset.range j, (Polynomial.X : Polynomial K) ^ (q ^ i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n=1+(q-1)q^m+(q-1)q^e$, the displayed polynomial is $g_{n,q}=S_{m+1}^{q^m}+S_e+S_e(S_m^{q^m})^{q-1}$.",
+      "id": "companion-polynomial",
+      "lean_fragment": "noncomputable def fernandoKousikCompanion (K : Type u) [Field K]\n    (q e : ℕ) : Polynomial K :=\n  let m := e / 2\n  let S := fernandoKousikTrace K q\n  S (m + 1) ^ (q ^ m) + S e + S e * (S m ^ (q ^ m)) ^ (q - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that its evaluation permutes all of $K$ exactly when either $q=4$ and $4\\mid e$, or $q>4$, $e=4$, $h\\not\\equiv 3\\pmod 4$ and the determinant test below holds.",
+      "id": "whole-field-equivalence",
+      "lean_fragment": "      (Function.Bijective (fernandoKousikCompanion K (2 ^ h) e).eval ↔\n        (h = 2 ∧ 4 ∣ e) ∨\n        (2 < h ∧ e = 4 ∧ h % 4 ≠ 3 ∧\n          fernandoKousikCompanionDeterminantTest (2 ^ h)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$q=4$ and $4\\mid e$",
+      "id": "base-four-branch",
+      "lean_fragment": "h = 2 ∧ 4 ∣ e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$q>4$, $e=4$, $h\\not\\equiv 3\\pmod 4$ and the determinant test below holds.",
+      "id": "larger-base-branch",
+      "lean_fragment": "        (2 < h ∧ e = 4 ∧ h % 4 ≠ 3 ∧\n          fernandoKousikCompanionDeterminantTest (2 ^ h)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In $R=\\mathbb F_2[X]/(P)$ with $P=X^{q^2}+X+1$, $b=(X+1)^{q-1}$, $a=X^q+b+b^q$, put $c=a+a^{q^2}$.",
+      "id": "binary-quotient-data",
+      "lean_fragment": "  let X : Polynomial (ZMod 2) := Polynomial.X\n  let P := X ^ (q ^ 2) + X + 1\n  let b := (X + 1) ^ (q - 1)\n  let a := X ^ q + b + b ^ q\n  let c := a + a ^ (q ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The determinant test requires $c$ to be a unit",
+      "id": "unit-condition",
+      "lean_fragment": "  let cInv := EuclideanDomain.gcdA c P\n  let w := (a * cInv).modByMonic P\n  let M : Matrix (Fin (q ^ 2)) (Fin (q ^ 2)) (ZMod 2) :=\n    Matrix.of fun i j => ((w ^ (j : ℕ)).modByMonic P).coeff (i : ℕ)\n  (c * cInv).modByMonic P = 1 ∧ M.det = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the following $q^2\\times q^2$ matrix to have determinant one in $\\mathbb F_2$. Column $j$ is the coefficient vector of $w^j\\bmod P$ for $0\\le j<q^2$ in the basis $1,X,\\ldots,X^{q^2-1}$, where $w=ac^{-1}$.",
+      "id": "substitution-determinant",
+      "lean_fragment": "  let w := (a * cInv).modByMonic P\n  let M : Matrix (Fin (q ^ 2)) (Fin (q ^ 2)) (ZMod 2) :=\n    Matrix.of fun i j => ((w ^ (j : ℕ)).modByMonic P).coeff (i : ℕ)\n  (c * cInv).modByMonic P = 1 ∧ M.det = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ff48dcdfb4916ceb03886fdcfebc2a21190d6d14",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition identifies the displayed polynomial, specifies the full range of base fields and extension degrees, and expresses He’s finite determinant test over the field of two elements.",
+      "credit": "Neranga Fernando and Bhitali Kousik posed Question 6.3. Zixuan He proved the exact criterion, including the binary determinant for the companion family in degree four.",
+      "motivation": "Fernando and Kousik ask which base fields and even extension degrees make the companion Hou polynomial a permutation of the entire extension field.",
+      "statement": "For $n=1+(q-1)q^m+(q-1)q^e$, the displayed polynomial is $g_{n,q}=S_{m+1}^{q^m}+S_e+S_e(S_m^{q^m})^{q-1}$. Prove that its evaluation permutes all of $K$ exactly when either $q=4$ and $4\\mid e$, or $q>4$, $e=4$, $h\\not\\equiv 3\\pmod 4$ and the determinant test below holds.\n\nIn $R=\\mathbb F_2[X]/(P)$ with $P=X^{q^2}+X+1$, $b=(X+1)^{q-1}$, $a=X^q+b+b^q$, put $c=a+a^{q^2}$. The determinant test requires $c$ to be a unit and the following $q^2\\times q^2$ matrix to have determinant one in $\\mathbb F_2$. Column $j$ is the coefficient vector of $w^j\\bmod P$ for $0\\le j<q^2$ in the basis $1,X,\\ldots,X^{q^2-1}$, where $w=ac^{-1}$.",
+      "title": "Fernando–Kousik Question 6.3 on the companion half-extension permutation family"
+    },
+    "zh": {
+      "contribution": "冻结命题明确写出原题显示的多项式、基域和扩张次数的完整范围，以及在二元域上计算的有限行列式检验。",
+      "credit": "Neranga Fernando 和 Bhitali Kousik 提出问题 6.3。Zixuan He 证明了精确判据，其中包括伴随族在四次扩张时使用的二元行列式。",
+      "motivation": "Fernando 和 Kousik 问，在哪些基域和偶数扩张次数下，伴随 Hou 多项式会置换整个扩张域。",
+      "statement": "取 $n=1+(q-1)q^m+(q-1)q^e$，原文给出的多项式为 $g_{n,q}=S_{m+1}^{q^m}+S_e+S_e(S_m^{q^m})^{q-1}$。证明其求值映射置换整个 $K$ 当且仅当以下两种情况之一成立。其一是 $q=4$ 且 $4\\mid e$，其二是 $q>4$、$e=4$、$h\\not\\equiv 3\\pmod 4$，并满足下述行列式检验。\n\n在 $R=\\mathbb F_2[X]/(P)$ 中取 $P=X^{q^2}+X+1$, $b=(X+1)^{q-1}$, $a=X^q+b+b^q$，并令 $c=a+a^{q^2}$。行列式检验要求 $c$ 为单位，且以下 $q^2\\times q^2$ 矩阵在 $\\mathbb F_2$ 中的行列式为一。令 $w=ac^{-1}$，第 $j$ 列为 $w^j\\bmod P$ 在基 $1,X,\\ldots,X^{q^2-1}$ 下的系数向量，其中 $0\\le j<q^2$。",
+      "title": "Fernando–Kousik 问题 6.3 半扩张伴随族的置换判据"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-044203-2E32-FernandoKousikCompanionHalfExtensionPermutation",
+  "review_scope": {
+    "boundary_cases": "h=2 对应 q=4。e=2 是有效参数且存在零迹碰撞。e=4 是大基域的唯一待检次数。h=3 是最小排除余数类实例。首列是 w 的零次幂的系数，末列索引 q²−1。单位不成立即否定检验。",
+    "correspondence": {
+      "conclusion": "整个 K 上的多项式求值是双射，当且仅当 q=4 且 4∣e，或 q>4、e=4、h 模 4 不为 3、c 为单位且二元代入矩阵的行列式等于 1。He 的定理 3 及证明给出这两个方向。https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf#page=7",
+      "correspondence": "README 第 5、7、15 行的公式和假设分别对应 Target 第 7–27、30–35 行。有限类型基数锁定整个域，gcdA 的模乘积等式落实商环单位，Fin (q^2) 锁定各列与各系数。",
+      "definitions": "q=2^h，m=e/2，S_j 是从第 0 次至第 j−1 次迭代的 q 次 Frobenius 的和。显示式为 S_(m+1)^(q^m)+S_e+S_e·(S_m^(q^m))^(q−1)。四次判据在 F_2[X]/(X^(q²)+X+1) 中用 b=(X+1)^(q−1)，a=X^q+b+b^q，c=a+a^(q²)，w=a/c，并以各幂 w^j 的余式系数为列。",
+      "hypotheses": "对 h≥2 和 e>0 且偶的每个整数参数，以及每个基数为 q^e 的域 K，比较求值映射与分类。正性与偶性以自然数前件表达。二元商环的单位与行列式要求位于大基域四次分支。",
+      "reviewer": "site-review-CtaSoVqyrUJv4yfP1_J2p2PuX2GJlMWlbQjGBJWDHiQ",
+      "scope": "此审核限 Fernando–Kousik 问题 6.3 及 He 定理 3 所覆盖的全部参数，参照 He 第 2 节与第 4 节所用归约。表 1 的 n=817 是 q=4、e=4 的实例，B.3 是有限矩阵样例。固定团队 Lean 文献的结论归属问题 6.2。https://arxiv.org/pdf/2606.01037v1#page=17 https://arxiv.org/pdf/2606.01037v1#page=20 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf#page=7 https://zenodo.org/records/24669699/files/Trace%20fibers%20and%20exact%20permutation%20criteria%20for%20exponent%20families.pdf#page=13",
+      "source_statement": "Fernando 与 Kousik 在 arXiv:2606.01037v1 第 6 节问题 6.3（印刷及 PDF 第 17 页）给定偶素数幂 q>2 和正偶数 e，询问指数 n=1+(q−1)q^(e/2)+(q−1)q^e 的显示多项式何时置换 F_(q^e)。https://arxiv.org/pdf/2606.01037v1#page=17"
+    },
+    "dependencies": "Target 导入 Mathlib 并定义闭合 Prop，以有限求和构造迹多项式，以欧几里得 Bézout 系数、首一取余和二元行列式表达检验。书面论证依赖有限域同构、迹纤维、标量轨道、平移商及分裂商代数上的代入同态。",
+    "domains": "h,e 为分别满足 h≥2、e>0 且 e 偶的整数，Target 将其表达为自然数。K 是任意 q^e 元域，eval 的输入输出都是 K。矩阵与系数在 ZMod 2，列和行索引同属 Fin (q^2)。",
+    "nonvacuity": "用二元域模型独立逐点评估，q=4、e=4 的 256 个输入给出 256 个像，q=4、e=2 的 16 个输入给出 13 个像。四次判据的伴随矩阵独立复算 h=4、5 的首个相关列为 176、644，h=3 的 c 为非单位。",
+    "preparer": "site-publication-ff48dcdfb4916ceb03886fdcfebc2a21190d6d14",
+    "reviewer": "site-review-CtaSoVqyrUJv4yfP1_J2p2PuX2GJlMWlbQjGBJWDHiQ",
+    "source_sha256": "2c4efc8644cd8da8eee8b426856c881d1cc056d6253bd8d8046c2ef406fda471",
+    "target_digest": "45c5b76a6dccb7559d989bfff222942e21bee99a1c5b3893ad17ef5fe9f9dca0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Neranga Fernando",
+      "Bhitali Kousik"
+    ],
+    "locator": "Section 6, Question 6.3, printed and PDF page 17, the companion half-extension family.",
+    "path": "README.md",
+    "prior_credit": "Fernando and Kousik posed the classification. He proved the exact criterion in Theorem 3, including the separate binary determinant for the companion family.",
+    "revision": "ff48dcdfb4916ceb03886fdcfebc2a21190d6d14",
+    "sha256": "2c4efc8644cd8da8eee8b426856c881d1cc056d6253bd8d8046c2ef406fda471"
+  },
+  "source_digest": "2c4efc8644cd8da8eee8b426856c881d1cc056d6253bd8d8046c2ef406fda471",
+  "sources": {
+    "README.md": {
+      "sha256": "2c4efc8644cd8da8eee8b426856c881d1cc056d6253bd8d8046c2ef406fda471"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u\n\nopen scoped BigOperators\n\nnoncomputable def fernandoKousikTrace (K : Type u) [Field K]\n    (q j : ℕ) : Polynomial K :=\n  ∑ i ∈ Finset.range j, (Polynomial.X : Polynomial K) ^ (q ^ i)\n\nnoncomputable def fernandoKousikCompanion (K : Type u) [Field K]\n    (q e : ℕ) : Polynomial K :=\n  let m := e / 2\n  let S := fernandoKousikTrace K q\n  S (m + 1) ^ (q ^ m) + S e + S e * (S m ^ (q ^ m)) ^ (q - 1)\n\nnoncomputable def fernandoKousikCompanionDeterminantTest (q : ℕ) : Prop :=\n  let X : Polynomial (ZMod 2) := Polynomial.X\n  let P := X ^ (q ^ 2) + X + 1\n  let b := (X + 1) ^ (q - 1)\n  let a := X ^ q + b + b ^ q\n  let c := a + a ^ (q ^ 2)\n  let cInv := EuclideanDomain.gcdA c P\n  let w := (a * cInv).modByMonic P\n  let M : Matrix (Fin (q ^ 2)) (Fin (q ^ 2)) (ZMod 2) :=\n    Matrix.of fun i j => ((w ^ (j : ℕ)).modByMonic P).coeff (i : ℕ)\n  (c * cInv).modByMonic P = 1 ∧ M.det = 1\n\ndef wishpool_target_prop : Prop :=\n  ∀ (h e : ℕ) (K : Type u) [Field K] [Fintype K],\n    2 ≤ h → 0 < e → Even e → Fintype.card K = (2 ^ h) ^ e →\n      (Function.Bijective (fernandoKousikCompanion K (2 ^ h) e).eval ↔\n        (h = 2 ∧ 4 ∣ e) ∨\n        (2 < h ∧ e = 4 ∧ h % 4 ≠ 3 ∧\n          fernandoKousikCompanionDeterminantTest (2 ^ h)))\n",
+    "state": "preparing",
+    "target_digest": "45c5b76a6dccb7559d989bfff222942e21bee99a1c5b3893ad17ef5fe9f9dca0"
+  },
+  "target_id": "proposition"
+}
