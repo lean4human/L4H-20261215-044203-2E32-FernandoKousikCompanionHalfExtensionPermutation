@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-044203-2E32-FernandoKousikCompanionHalfExtensionPermutation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "45c5b76a6dccb7559d989bfff222942e21bee99a1c5b3893ad17ef5fe9f9dca0",
+      "source": {
+        "revision": "ff48dcdfb4916ceb03886fdcfebc2a21190d6d14",
+        "path": "README.md",
+        "sha256": "2c4efc8644cd8da8eee8b426856c881d1cc056d6253bd8d8046c2ef406fda471",
+        "authors": [
+          "Neranga Fernando",
+          "Bhitali Kousik"
+        ],
+        "locator": "Section 6, Question 6.3, printed and PDF page 17, the companion half-extension family.",
+        "prior_credit": "Fernando and Kousik posed the classification. He proved the exact criterion in Theorem 3, including the separate binary determinant for the companion family."
+      },
+      "reading": {
+        "en": {
+          "statement": "For $n=1+(q-1)q^m+(q-1)q^e$, the displayed polynomial is $g_{n,q}=S_{m+1}^{q^m}+S_e+S_e(S_m^{q^m})^{q-1}$. Prove that its evaluation permutes all of $K$ exactly when either $q=4$ and $4\\mid e$, or $q>4$, $e=4$, $h\\not\\equiv 3\\pmod 4$ and the determinant test below holds.\n\nIn $R=\\mathbb F_2[X]/(P)$ with $P=X^{q^2}+X+1$, $b=(X+1)^{q-1}$, $a=X^q+b+b^q$, put $c=a+a^{q^2}$. The determinant test requires $c$ to be a unit and the following $q^2\\times q^2$ matrix to have determinant one in $\\mathbb F_2$. Column $j$ is the coefficient vector of $w^j\\bmod P$ for $0\\le j<q^2$ in the basis $1,X,\\ldots,X^{q^2-1}$, where $w=ac^{-1}$.",
+          "title": "Fernando–Kousik Question 6.3 on the companion half-extension permutation family",
+          "value": "The equivalence gives a decision for every positive even extension degree and every allowed base field size."
+        },
+        "zh": {
+          "statement": "取 $n=1+(q-1)q^m+(q-1)q^e$，原文给出的多项式为 $g_{n,q}=S_{m+1}^{q^m}+S_e+S_e(S_m^{q^m})^{q-1}$。证明其求值映射置换整个 $K$ 当且仅当以下两种情况之一成立。其一是 $q=4$ 且 $4\\mid e$，其二是 $q>4$、$e=4$、$h\\not\\equiv 3\\pmod 4$，并满足下述行列式检验。\n\n在 $R=\\mathbb F_2[X]/(P)$ 中取 $P=X^{q^2}+X+1$, $b=(X+1)^{q-1}$, $a=X^q+b+b^q$，并令 $c=a+a^{q^2}$。行列式检验要求 $c$ 为单位，且以下 $q^2\\times q^2$ 矩阵在 $\\mathbb F_2$ 中的行列式为一。令 $w=ac^{-1}$，第 $j$ 列为 $w^j\\bmod P$ 在基 $1,X,\\ldots,X^{q^2-1}$ 下的系数向量，其中 $0\\le j<q^2$。",
+          "title": "Fernando–Kousik 问题 6.3 半扩张伴随族的置换判据",
+          "value": "该等价命题判定每个正偶数扩张次数和每种允许的基域大小。"
+        }
+      }
+    }
+  }
 }
